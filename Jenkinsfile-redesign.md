@@ -33,3 +33,7 @@ So: we'd like to doublecheck the logic while avoiding the really slow parts.
 (Is generating bash necessary? Is part of the answer just more bash-lint on the bash files I have?)
 
 If we generate bash, we can easily add 'dummy' steps -- e.g. don't benchmark, but print out the command line for what we *would* run. Though generating bash isn't the only way to do that. It's hard to do dry-run stuff effectively since of course dry-run benchmark runs probably won't create benchmark files, and you certainly don't want dummy benchmark files getting committed.
+
+Without testability, we increase some of our existing problems. For instance: the full benchmark run would be much better as a series of steps, going through benchmarking, then commit-and-push, then reporting, to be done on both workers. Great! Except that now there's no easy way to test the smaller or later steps without a giant benchmarking run.
+
+We probably need some kind of 'placebo' version of 'rebuild all Ruby' and 'run benchmarks' to do the testing. That would reduce the runtime to something workable and allow merging a lot of steps nicely.
