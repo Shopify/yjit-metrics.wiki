@@ -3,7 +3,7 @@ Right now, benchmark CI for speed.yjit.org has a complex structure that isn't se
 Assuming we keep using Jenkinsfiles...
 
 * Top level has to be Jenkinsfiles, which are a Groovy-based DSL
-* Next level has to be bash, either in separate scripts or inlined into the Jenkinsfile (separate is better)
+* Next level has to be bash, either in separate scripts or inlined into the Jenkinsfile (separate is better) - bash is needed so we can run chruby and generally configure the Ruby env
 * The following level can be Ruby (or whatever we want, but we want Ruby)
 
 Date of design work: 16th Feb, 2023
