@@ -22,4 +22,14 @@ It's possible to "double down" on Jenkins and solve this with more Jenkinsfile s
 
 I'm worried about the testability of Jenkinsfiles, though. They're hard to run outside of Jenkins, and hard to autogenerate on-demand inside Jenkins. It might make more sense to treat the bash scripts as a generated artefact and have Jenkins create them -- e.g. SSH into the worker with a list of stages to run and some settings, which writes out the bash script locally, and then run that bash script. Then testing becomes "write the bash script and do assertions on it, but don't run it" which can save a lot of benchmarking time. It would also be easier to structure the Jenkinsfiles as two independent parallel tasks, one on each worker, that doesn't hold the x86 lock nearly as long.
 
-That will take most of the logic *out* of the Jenkinsfiles, which is good if they aren't easy to test (and so far they aren't.) It will also avoid getting deeper into Jenkinsfile shared libraries, which looks fiddly, and replace it with generating bash scripts in Ruby, which is straightforward.
+That will take most of the logic *out* of the Jenkinsfiles, which is good if they aren't easy to test (and so far they aren't.) It will also avoid getting deeper into Jenkinsfile shared libraries, which looks fiddly, and replace it with more bash and Ruby.
+
+## How is Bash and Ruby More Testable?
+
+We really want to run through the logic without, say, doing an actual rebuild of Ruby or a 3-hour benchmarking run. We'd also like some additional flexibility about exactly what gets run. What about non-full benchmarking runs, such as single-iter? What about full vs daily reporting?
+
+So: we'd like to doublecheck the logic while avoiding the really slow parts.
+
+(Is generating bash necessary? Is part of the answer just more bash-lint on the bash files I have?)
+
+If we generate bash, we can easily add 'dummy' steps -- e.g. don't benchmark, but print out the command line for what we *would* run. Though generating bash isn't the only way to do that. It's hard to do dry-run stuff effectively since of course dry-run benchmark runs probably won't create benchmark files, and you certainly don't want dummy benchmark files getting committed.
