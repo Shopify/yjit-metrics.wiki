@@ -1,5 +1,11 @@
 Right now, benchmark CI for speed.yjit.org has a complex structure that isn't serving it well. Jenkinsfiles are top-level CI jobs, which SSH to the workers (necessary for baremetal benchmarking), which then run bash scripts to set up things like chruby, which then run Ruby scripts that do the real work (e.g. benchmarking, commit-and-upload and reporting.)
 
+Assuming we keep using Jenkinsfiles...
+
+* Top level has to be Jenkinsfiles, which are a Groovy-based DSL
+* Next level has to be bash, either in separate scripts or inlined into the Jenkinsfile (separate is better)
+* The following level can be Ruby (or whatever we want, but we want Ruby)
+
 Date of design work: 16th Feb, 2023
 
 ## Presenting Problems
